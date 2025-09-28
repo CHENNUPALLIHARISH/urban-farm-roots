@@ -1,0 +1,189 @@
+// Import Tailwind utilities
+@reference "tailwindcss";
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-10px); 
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+// Team card animations
+.team-card {
+  animation: fadeInUp 0.8s ease-out forwards;
+  
+  &:hover {
+    .member-photo {
+      transform: scale(1.05);
+    }
+    
+    .member-badge {
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Photo placeholder styling
+.member-photo {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  
+  // Shimmer effect for loading state
+  &.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  // Gradient overlay for better text readability
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+// Badge styling
+.member-badge {
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(10px);
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+}
+
+// Skill tags hover effect
+.skill-tag {
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+}
+
+// Contact icons styling
+.contact-icon {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+}
+
+// Responsive design improvements
+@media (max-width: 768px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .member-photo {
+    height: 250px; // Smaller on mobile
+  }
+  
+  .member-card {
+    margin: 0 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .member-photo {
+    height: 200px; // Even smaller on very small screens
+  }
+}
+
+// Loading skeleton for future image loading
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+// Print styles
+@media print {
+  .team-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .contact-icon {
+    display: none;
+  }
+  
+  .member-badge {
+    background: #f3f4f6 !important;
+    color: #374151 !important;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .member-photo {
+    border: 2px solid #000;
+  }
+  
+  .member-badge {
+    border: 1px solid #000;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .team-card,
+  .member-photo,
+  .member-badge,
+  .contact-icon,
+  .skill-tag {
+    animation: none;
+    transition: none;
+  }
+}
+
+// Focus styles for accessibility
+.team-card:focus-within {
+  outline: 2px solid #22c55e;
+  outline-offset: 2px;
+}
+
+.contact-icon:focus {
+  outline: 2px solid #22c55e;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

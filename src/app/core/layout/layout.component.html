@@ -1,0 +1,141 @@
+<nav class="bg-white shadow-lg fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      
+      <!-- Logo/Brand -->
+      <div class="flex-shrink-0">
+        <a [routerLink]="['/home']" class="flex items-center">
+          <span class="text-2xl font-bold text-green-600 hover:text-green-700 transition-colors duration-200">
+            AIRAVATHA
+          </span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation Menu -->
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-baseline space-x-4">
+          <a 
+            [routerLink]="['/home']" 
+            routerLinkActive="bg-green-100 text-green-800"
+            [routerLinkActiveOptions]="{exact: true}"
+            class="text-gray-700 hover:bg-green-50 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ease-in-out transform hover:-translate-y-0.5"
+          >
+            Home
+          </a>
+          <a 
+            [routerLink]="['/team']" 
+            routerLinkActive="bg-green-100 text-green-800"
+            class="text-gray-700 hover:bg-green-50 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ease-in-out transform hover:-translate-y-0.5"
+          >
+            Team
+          </a>
+          <a 
+            [routerLink]="['/about']" 
+            routerLinkActive="bg-green-100 text-green-800"
+            class="text-gray-700 hover:bg-green-50 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ease-in-out transform hover:-translate-y-0.5"
+          >
+            About
+          </a>
+          <a 
+            [routerLink]="['/privacy']" 
+            routerLinkActive="bg-green-100 text-green-800"
+            class="text-gray-700 hover:bg-green-50 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ease-in-out transform hover:-translate-y-0.5"
+          >
+            Privacy Policy
+          </a>
+          <a 
+            [routerLink]="['/contact']" 
+            routerLinkActive="bg-green-100 text-green-800"
+            class="text-gray-700 hover:bg-green-50 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ease-in-out transform hover:-translate-y-0.5"
+          >
+            Contact Us
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden">
+        <button 
+          type="button" 
+          (click)="toggleMobileMenu()"
+          class="bg-green-50 inline-flex items-center justify-center p-2 rounded-md text-green-600 hover:text-green-700 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-green-500 transition-colors duration-200"
+        >
+          <span class="sr-only">Open main menu</span>
+          <svg 
+            [class.hidden]="isMobileMenuOpen" 
+            class="block h-6 w-6" 
+            fill="none" 
+            viewBox="0 0 24 24" 
+            stroke="currentColor"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg 
+            [class.hidden]="!isMobileMenuOpen" 
+            class="block h-6 w-6" 
+            fill="none" 
+            viewBox="0 0 24 24" 
+            stroke="currentColor"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div 
+    class="md:hidden"
+    [class.hidden]="!isMobileMenuOpen"
+  >
+    <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white shadow-lg border-t border-gray-200">
+      <a 
+        [routerLink]="['/home']" 
+        routerLinkActive="bg-green-100 text-green-800"
+        [routerLinkActiveOptions]="{exact: true}"
+        class="text-gray-700 hover:bg-green-50 hover:text-green-600 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
+        (click)="closeMobileMenu()"
+      >
+        Home
+      </a>
+      <a 
+        [routerLink]="['/team']" 
+        routerLinkActive="bg-green-100 text-green-800"
+        class="text-gray-700 hover:bg-green-50 hover:text-green-600 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
+        (click)="closeMobileMenu()"
+      >
+        Team
+      </a>
+      <a 
+        [routerLink]="['/about']" 
+        routerLinkActive="bg-green-100 text-green-800"
+        class="text-gray-700 hover:bg-green-50 hover:text-green-600 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
+        (click)="closeMobileMenu()"
+      >
+        About
+      </a>
+      <a [routerLink]="['/privacy']" 
+   routerLinkActive="bg-green-100 text-green-800"
+   class="text-gray-700 hover:bg-green-50 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ease-in-out transform hover:-translate-y-0.5">
+  Privacy Policy
+</a>
+
+      <a 
+        [routerLink]="['/contact']" 
+        routerLinkActive="bg-green-100 text-green-800"
+        class="text-gray-700 hover:bg-green-50 hover:text-green-600 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
+        (click)="closeMobileMenu()"
+      >
+        Contact Us
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+
+<!-- Content wrapper -->
+<div class="pt-16">
+  <router-outlet></router-outlet>
+</div>

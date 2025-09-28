@@ -1,0 +1,36 @@
+.privacy-policy-container {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+.section-spacing {
+  margin-bottom: 2rem;
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border-left: 4px solid #16a34a;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+.contact-info {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .text-4xl {
+    font-size: 2rem;
+  }
+  
+  .text-2xl {
+    font-size: 1.5rem;
+  }
+  
+  .p-8 {
+    padding: 1.5rem;
+  }
+}

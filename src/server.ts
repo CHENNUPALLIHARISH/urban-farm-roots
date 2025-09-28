@@ -7,6 +7,8 @@ import {
 import express from 'express';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import http from 'http';
+import { Server as SocketIOServer } from 'socket.io';
 
 const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
@@ -14,21 +16,7 @@ const browserDistFolder = resolve(serverDistFolder, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/**', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
-
-/**
- * Serve static files from /browser
- */
+// Serve static files from /browser
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
@@ -37,10 +25,20 @@ app.use(
   }),
 );
 
-/**
- * Handle all other requests by rendering the Angular application.
- */
+// Handle all other requests by rendering the Angular application
 app.use('/**', (req, res, next) => {
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "connect-src 'self' http://localhost:3000 ws://localhost:3000",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data:",
+      "font-src 'self' data:",
+    ].join('; ')
+  );
+
   angularApp
     .handle(req)
     .then((response) =>
@@ -49,18 +47,30 @@ app.use('/**', (req, res, next) => {
     .catch(next);
 });
 
-/**
- * Start the server if this module is the main entry point.
- * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
- */
+// Start the server if this module is the main entry point
 if (isMainModule(import.meta.url)) {
-  const port = process.env['PORT'] || 4000;
-  app.listen(port, () => {
-    console.log(`Node Express server listening on http://localhost:${port}`);
+  const port = process.env['PORT'] || 3000;
+  const httpServer = http.createServer(app);
+
+  // Attach Socket.IO to the same server
+  const io = new SocketIOServer(httpServer, {
+    cors: {
+      origin: 'http://localhost:4200', // Angular dev server
+      methods: ['GET', 'POST'],
+    },
+  });
+
+  io.on('connection', (socket) => {
+    console.log('✅ User connected:', socket.id);
+    socket.emit('welcomeEvent', { msg: 'Hello from SSR backend!' });
+    socket.on('frontendEvent', (data) => {
+      console.log('📩 Received from Angular:', data);
+    });
+  });
+
+  httpServer.listen(port, () => {
+    console.log(`🚀 SSR + Socket.IO server running at http://localhost:${port}`);
   });
 }
 
-/**
- * Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.
- */
 export const reqHandler = createNodeRequestHandler(app);
